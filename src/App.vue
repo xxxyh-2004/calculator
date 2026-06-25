@@ -99,6 +99,8 @@ const handleClick = (btn) => {
     displayValue.value = displayValue.value.length > 1
       ? displayValue.value.slice(0, -1)
       : '0'
+  } else if (btn.action === 'percent') {
+    displayValue.value = String(parseFloat(displayValue.value) / 100)
   }
 }
 </script>

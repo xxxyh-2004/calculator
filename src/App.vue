@@ -93,6 +93,8 @@ const handleClick = (btn) => {
     previousValue.value = null
     operator.value = null
     shouldResetDisplay.value = false
+  } else if (btn.action === 'clearEntry') {
+    displayValue.value = '0'
   }
 }
 </script>

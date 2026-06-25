@@ -62,7 +62,7 @@ const calculate = () => {
 const handleOperator = (value) => {
   if (operator.value && !shouldResetDisplay.value) {
     const result = calculate()
-    displayValue.value = String(result)
+    displayValue.value = typeof result === 'number' ? String(Number(result.toFixed(10))) : String(result)
     previousValue.value = result
   } else {
     previousValue.value = displayValue.value
@@ -74,7 +74,7 @@ const handleOperator = (value) => {
 const handleEquals = () => {
   if (operator.value) {
     const result = calculate()
-    displayValue.value = String(result)
+    displayValue.value = typeof result === 'number' ? String(Number(result.toFixed(10))) : String(result)
     previousValue.value = null
     operator.value = null
     shouldResetDisplay.value = true

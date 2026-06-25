@@ -95,6 +95,10 @@ const handleClick = (btn) => {
     shouldResetDisplay.value = false
   } else if (btn.action === 'clearEntry') {
     displayValue.value = '0'
+  } else if (btn.action === 'backspace') {
+    displayValue.value = displayValue.value.length > 1
+      ? displayValue.value.slice(0, -1)
+      : '0'
   }
 }
 </script>

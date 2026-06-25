@@ -48,9 +48,46 @@ const handleNumber = (value) => {
   }
 }
 
+const calculate = () => {
+  const prev = parseFloat(previousValue.value)
+  const curr = parseFloat(displayValue.value)
+  switch (operator.value) {
+    case '+': return prev + curr
+    case '-': return prev - curr
+    case '*': return prev * curr
+    case '/': return curr !== 0 ? prev / curr : '错误'
+  }
+}
+
+const handleOperator = (value) => {
+  if (operator.value && !shouldResetDisplay.value) {
+    const result = calculate()
+    displayValue.value = String(result)
+    previousValue.value = result
+  } else {
+    previousValue.value = displayValue.value
+  }
+  operator.value = value
+  shouldResetDisplay.value = true
+}
+
+const handleEquals = () => {
+  if (operator.value) {
+    const result = calculate()
+    displayValue.value = String(result)
+    previousValue.value = null
+    operator.value = null
+    shouldResetDisplay.value = true
+  }
+}
+
 const handleClick = (btn) => {
   if (btn.action === 'number') {
     handleNumber(btn.value)
+  } else if (btn.action === 'operator') {
+    handleOperator(btn.value)
+  } else if (btn.action === 'equals') {
+    handleEquals()
   }
 }
 </script>

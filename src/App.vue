@@ -1,38 +1,63 @@
+<script setup>
+import { ref } from 'vue'
+
+const displayValue = ref('0')
+const previousValue = ref(null)
+const operator = ref(null)
+const shouldResetDisplay = ref(false)
+
+const buttons = [
+  // Row 1: memory/advanced
+  { label: '%', action: 'percent', class: 'btn-memory' },
+  { label: '√', action: 'sqrt', class: 'btn-memory' },
+  { label: 'x²', action: 'square', class: 'btn-memory' },
+  { label: '¹⁄ₓ', action: 'reciprocal', class: 'btn-memory' },
+  // Row 2: clear/backspace/divide
+  { label: 'CE', action: 'clearEntry', class: 'btn-clear' },
+  { label: 'C', action: 'clear', class: 'btn-clear' },
+  { label: '⌫', action: 'backspace', class: 'btn-clear' },
+  { label: '÷', action: 'operator', class: 'btn-operator', value: '/' },
+  // Row 3: 7-9, multiply
+  { label: '7', action: 'number', class: 'btn-number', value: '7' },
+  { label: '8', action: 'number', class: 'btn-number', value: '8' },
+  { label: '9', action: 'number', class: 'btn-number', value: '9' },
+  { label: '×', action: 'operator', class: 'btn-operator', value: '*' },
+  // Row 4: 4-6, subtract
+  { label: '4', action: 'number', class: 'btn-number', value: '4' },
+  { label: '5', action: 'number', class: 'btn-number', value: '5' },
+  { label: '6', action: 'number', class: 'btn-number', value: '6' },
+  { label: '-', action: 'operator', class: 'btn-operator', value: '-' },
+  // Row 5: 1-3, add
+  { label: '1', action: 'number', class: 'btn-number', value: '1' },
+  { label: '2', action: 'number', class: 'btn-number', value: '2' },
+  { label: '3', action: 'number', class: 'btn-number', value: '3' },
+  { label: '+', action: 'operator', class: 'btn-operator', value: '+' },
+  // Row 6: sign, 0, decimal, equals
+  { label: '±', action: 'sign', class: 'btn-sign' },
+  { label: '0', action: 'number', class: 'btn-number', value: '0' },
+  { label: '.', action: 'decimal', class: 'btn-number' },
+  { label: '=', action: 'equals', class: 'btn-equals' },
+]
+
+const handleClick = (btn) => {
+  // Logic to be implemented
+}
+</script>
+
 <template>
   <div class="calculator">
     <div class="display">
-      <div class="display-value">0</div>
+      <div class="display-value">{{ displayValue }}</div>
     </div>
     <div class="buttons">
-      <button class="btn btn-memory">%</button>
-      <button class="btn btn-memory">√</button>
-      <button class="btn btn-memory">x²</button>
-      <button class="btn btn-memory">¹⁄ₓ</button>
-
-      <button class="btn btn-clear">CE</button>
-      <button class="btn btn-clear">C</button>
-      <button class="btn btn-clear">⌫</button>
-      <button class="btn btn-operator">÷</button>
-
-      <button class="btn btn-number">7</button>
-      <button class="btn btn-number">8</button>
-      <button class="btn btn-number">9</button>
-      <button class="btn btn-operator">×</button>
-
-      <button class="btn btn-number">4</button>
-      <button class="btn btn-number">5</button>
-      <button class="btn btn-number">6</button>
-      <button class="btn btn-operator">-</button>
-
-      <button class="btn btn-number">1</button>
-      <button class="btn btn-number">2</button>
-      <button class="btn btn-number">3</button>
-      <button class="btn btn-operator">+</button>
-
-      <button class="btn btn-sign">±</button>
-      <button class="btn btn-number">0</button>
-      <button class="btn btn-number">.</button>
-      <button class="btn btn-equals">=</button>
+      <button
+        v-for="(btn, index) in buttons"
+        :key="index"
+        :class="['btn', btn.class]"
+        @click="handleClick(btn)"
+      >
+        {{ btn.label }}
+      </button>
     </div>
   </div>
 </template>

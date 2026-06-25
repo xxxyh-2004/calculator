@@ -127,7 +127,7 @@ const handleClick = (btn) => {
 <template>
   <div class="calculator">
     <div class="display">
-      <div class="display-value">{{ displayValue }}</div>
+      <div class="display-value" :class="{ 'display-value--small': displayValue.length > 10 }">{{ displayValue }}</div>
     </div>
     <div class="buttons">
       <button
@@ -166,6 +166,10 @@ const handleClick = (btn) => {
   color: #fff;
   word-break: break-all;
   line-height: 1.2;
+}
+
+.display-value--small {
+  font-size: 1.75rem;
 }
 
 .buttons {

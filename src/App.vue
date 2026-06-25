@@ -101,6 +101,18 @@ const handleClick = (btn) => {
       : '0'
   } else if (btn.action === 'percent') {
     displayValue.value = String(parseFloat(displayValue.value) / 100)
+  } else if (btn.action === 'sqrt') {
+    const val = parseFloat(displayValue.value)
+    displayValue.value = val >= 0 ? String(Math.sqrt(val)) : '错误'
+  } else if (btn.action === 'square') {
+    displayValue.value = String(Math.pow(parseFloat(displayValue.value), 2))
+  } else if (btn.action === 'reciprocal') {
+    const val = parseFloat(displayValue.value)
+    displayValue.value = val !== 0 ? String(1 / val) : '错误'
+  } else if (btn.action === 'sign') {
+    displayValue.value = displayValue.value !== '0'
+      ? String(-parseFloat(displayValue.value))
+      : '0'
   }
 }
 </script>

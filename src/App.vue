@@ -113,6 +113,13 @@ const handleClick = (btn) => {
     displayValue.value = displayValue.value !== '0'
       ? String(-parseFloat(displayValue.value))
       : '0'
+  } else if (btn.action === 'decimal') {
+    if (shouldResetDisplay.value) {
+      displayValue.value = '0.'
+      shouldResetDisplay.value = false
+    } else if (!displayValue.value.includes('.')) {
+      displayValue.value += '.'
+    }
   }
 }
 </script>

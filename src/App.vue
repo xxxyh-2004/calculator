@@ -39,8 +39,19 @@ const buttons = [
   { label: '=', action: 'equals', class: 'btn-equals' },
 ]
 
+const handleNumber = (value) => {
+  if (shouldResetDisplay.value) {
+    displayValue.value = value
+    shouldResetDisplay.value = false
+  } else {
+    displayValue.value = displayValue.value === '0' ? value : displayValue.value + value
+  }
+}
+
 const handleClick = (btn) => {
-  // Logic to be implemented
+  if (btn.action === 'number') {
+    handleNumber(btn.value)
+  }
 }
 </script>
 

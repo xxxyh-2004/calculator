@@ -144,82 +144,126 @@ const handleClick = (btn) => {
 
 <style scoped>
 .calculator {
-  width: 320px;
-  background: #1f1f1f;
+  width: 340px;
+  background: #202020;
   border-radius: 8px;
   overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
 }
 
 .display {
-  padding: 20px;
+  padding: 24px 20px 16px;
   text-align: right;
-  min-height: 80px;
+  min-height: 112px;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
 }
 
 .display-value {
-  font-size: 2.5rem;
+  font-size: 2.75rem;
   font-weight: 300;
   color: #fff;
+  word-break: break-all;
+  line-height: 1.2;
 }
 
 .buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1px;
-  background: #333;
+  background: #202020;
+  padding: 1px;
 }
 
 .btn {
   border: none;
-  background: #3b3b3b;
   color: #fff;
-  font-size: 1rem;
-  padding: 16px;
+  font-size: 0.875rem;
+  padding: 18px 12px;
   cursor: pointer;
-  transition: background 0.1s;
-}
-
-.btn:hover {
-  background: #525252;
-}
-
-.btn:active {
-  background: #666;
+  transition: background 0.08s;
+  border-radius: 4px;
+  margin: 0.5px;
 }
 
 .btn-number {
   background: #060606;
-  font-size: 1.2rem;
-  font-weight: 500;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.btn-number:hover {
+  background: #2d2d2d;
+}
+
+.btn-number:active {
+  background: #4a4a4a;
 }
 
 .btn-operator {
   background: #323232;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+}
+
+.btn-operator:hover {
+  background: #4a4a4a;
+}
+
+.btn-operator:active {
+  background: #6a6a6a;
 }
 
 .btn-equals {
   background: #4cc2ff;
   color: #000;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .btn-equals:hover {
   background: #7ad4ff;
 }
 
+.btn-equals:active {
+  background: #a3dfff;
+}
+
 .btn-clear {
   background: #323232;
+  font-size: 0.875rem;
+}
+
+.btn-clear:hover {
+  background: #4a4a4a;
+}
+
+.btn-clear:active {
+  background: #6a6a6a;
 }
 
 .btn-memory {
   background: #323232;
+  font-size: 0.8rem;
+}
+
+.btn-memory:hover {
+  background: #4a4a4a;
+}
+
+.btn-memory:active {
+  background: #6a6a6a;
 }
 
 .btn-sign {
-  background: #323232;
+  background: #060606;
+  font-size: 1rem;
+}
+
+.btn-sign:hover {
+  background: #2d2d2d;
+}
+
+.btn-sign:active {
+  background: #4a4a4a;
 }
 </style>

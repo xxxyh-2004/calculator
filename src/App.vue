@@ -88,6 +88,11 @@ const handleClick = (btn) => {
     handleOperator(btn.value)
   } else if (btn.action === 'equals') {
     handleEquals()
+  } else if (btn.action === 'clear') {
+    displayValue.value = '0'
+    previousValue.value = null
+    operator.value = null
+    shouldResetDisplay.value = false
   }
 }
 </script>
